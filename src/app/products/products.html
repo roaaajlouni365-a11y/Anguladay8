@@ -1,0 +1,40 @@
+<h1>Electronics Products</h1>
+
+@if (loading) {
+  <p>Loading products...</p>
+} @else if (errorMessage) {
+  <p class="error">{{ errorMessage }}</p>
+} @else {
+  <p>Total Products: {{ products.length }}</p>
+
+  <div class="products">
+    @for (product of products; track product.id) {
+      <div class="product-card" [ngClass]="product.isAvailable ? 'available' : 'unavailable'">
+        <img [src]="product.image" [alt]="product.name">
+        <h3>{{ product.name | titlecase }}</h3>
+        <p>{{ product.category | titlecase }} · {{ product.brand }}</p>
+        <p>{{ product.description | slice:0:80 }}</p>
+        <p>Rating: {{ product.rating | number:'1.1-1' }} / 5</p>
+
+        @if (product.discount > 0) {
+          <p class="old-price">{{ product.price | currency:'JOD':'code':'1.2-2' }}</p>
+          <p class="final-price">{{ product.price * (1 - product.discount) | currency:'JOD':'code':'1.2-2' }}</p>
+          <p class="discount">{{ product.discount | percent }} OFF</p>
+        } @else {
+          <p>Price: {{ product.price | currency:'JOD':'code':'1.2-2' }}</p>
+        }
+
+        @if (product.isAvailable) {
+          <p class="in-stock">In stock: {{ product.stock }}</p>
+        } @else {
+          <p class="out-stock">Out of stock</p>
+        }
+
+        <button [routerLink]="['/product-details', product.id]">View Details</button>
+        <button (click)="addToCart(product)" [disabled]="!product.isAvailable">Add to Cart</button>
+      </div>
+    } @empty {
+      <p>No electronics products were returned by the API.</p>
+    }
+  </div>
+}

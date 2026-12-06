@@ -1,0 +1,27 @@
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #463242;
+  color: white;
+  padding: 15px 40px;
+}
+
+.links {
+  display: flex;
+  gap: 25px;
+}
+
+a {
+  color: white;
+  text-decoration: none;
+}
+
+a:hover {
+  color: rgb(102, 172, 72);
+}
+
+.active {
+  color: rgb(29, 198, 49);
+  border-bottom: 2px solid rgb(137, 243, 57);
+}

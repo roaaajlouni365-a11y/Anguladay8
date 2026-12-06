@@ -1,0 +1,43 @@
+@if (loading) {
+  <p>Loading product details...</p>
+} @else if (errorMessage) {
+  <h2>{{ errorMessage }}</h2>
+  <button routerLink="/products">Back to Products</button>
+} @else if (product) {
+  <div class="product-details">
+    <img [src]="product.image" [alt]="product.name">
+
+    <div class="information">
+      <h1>{{ product.name | titlecase }}</h1>
+      <p>Brand: {{ product.brand }}</p>
+      <p>Category: {{ product.category | titlecase }}</p>
+      <p>{{ product.description }}</p>
+      <p>Rating: {{ product.rating | number:'1.1-1' }} / 5</p>
+
+      @if (product.discount > 0) {
+        <p class="old-price">Original price: {{ product.price | currency:'JOD':'code':'1.2-2' }}</p>
+        <p>Discount: {{ product.discount | percent }}</p>
+        <h2>Discounted price: {{ product.price * (1 - product.discount) | currency:'JOD':'code':'1.2-2' }}</h2>
+      } @else {
+        <h2>Price: {{ product.price | currency:'JOD':'code':'1.2-2' }}</h2>
+      }
+
+      <p>Available stock: {{ product.stock }}</p>
+      @if (product.weight) {
+        <p>Weight: {{ product.weight }} kg</p>
+      }
+      @if (product.dimensions) {
+        <p>Dimensions: {{ product.dimensions.width }} × {{ product.dimensions.height }} × {{ product.dimensions.depth }}</p>
+      }
+      @if (product.warrantyInformation) {
+        <p>Warranty: {{ product.warrantyInformation }}</p>
+      }
+      @if (product.shippingInformation) {
+        <p>Shipping: {{ product.shippingInformation }}</p>
+      }
+
+      <button (click)="addToCart(product)" [disabled]="!product.isAvailable">Add to Cart</button>
+      <button routerLink="/products">Back to Products</button>
+    </div>
+  </div>
+}

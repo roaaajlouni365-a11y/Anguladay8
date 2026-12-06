@@ -1,0 +1,25 @@
+@if (order) {
+  <section class="confirmation">
+    <h1>Order submitted successfully!</h1>
+    <p>Order ID: {{ order.orderId }}</p>
+    <p>Customer: {{ order.customer.name }}</p>
+    <p>Email: {{ order.customer.email }}</p>
+    <p>Phone: {{ order.customer.phone }}</p>
+    <p>Delivery address: {{ order.customer.address }}</p>
+
+    <h2>Ordered Products</h2>
+    @for (item of order.products; track item.product.id) {
+      <p>{{ item.product.name }} × {{ item.quantity }}:
+        {{ item.subtotal | currency:'JOD':'code':'1.2-2' }}
+      </p>
+    }
+
+    <h2>Total: {{ order.totalPrice | currency:'JOD':'code':'1.2-2' }}</h2>
+    <button routerLink="/products">Continue Shopping</button>
+  </section>
+} @else {
+  <section class="confirmation">
+    <h1>No recent order was found.</h1>
+    <button routerLink="/products">Browse Products</button>
+  </section>
+}

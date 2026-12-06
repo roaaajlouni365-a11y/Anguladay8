@@ -1,0 +1,21 @@
+.confirmation {
+  max-width: 760px;
+  margin: 40px auto;
+  padding: 28px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.confirmation h1 {
+  color: #19723b;
+}
+
+button {
+  background-color: #14213d;
+  color: white;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}

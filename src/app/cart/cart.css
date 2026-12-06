@@ -1,0 +1,43 @@
+.cart-items {
+  display: grid;
+  gap: 16px;
+  padding: 24px;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.cart-item img {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+}
+
+.cart-information {
+  flex: 1;
+}
+
+.cart-total {
+  text-align: right;
+  padding: 24px;
+}
+
+input {
+  width: 75px;
+  padding: 8px;
+}
+
+button {
+  background-color: #14213d;
+  color: white;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}

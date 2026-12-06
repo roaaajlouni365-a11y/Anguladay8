@@ -1,0 +1,32 @@
+<h1>Electronics Categories</h1>
+
+<div class="categories">
+  @for (category of categories; track category) {
+    <button (click)="selectCategory(category)" [ngClass]="{'active': selectedCategory === category}">
+      {{ category | titlecase }}
+    </button>
+  }
+</div>
+
+<h2>{{ selectedCategory | titlecase }}</h2>
+
+@if (loading) {
+  <p>Loading category products...</p>
+} @else if (errorMessage) {
+  <p class="error">{{ errorMessage }}</p>
+} @else if (products.length === 0) {
+  <p>No products available in this category.</p>
+} @else {
+  <div class="products">
+    @for (product of products; track product.id) {
+      <div class="product-card">
+        <img [src]="product.image" [alt]="product.name">
+        <h3>{{ product.name | titlecase }}</h3>
+        <p>{{ product.brand }}</p>
+        <p>{{ product.price | currency:'JOD':'code':'1.2-2' }}</p>
+        <p>Rating: {{ product.rating | number:'1.1-1' }} / 5</p>
+        <button [routerLink]="['/product-details', product.id]">View Details</button>
+      </div>
+    }
+  </div>
+}
