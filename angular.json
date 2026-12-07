@@ -7,7 +7,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "electro-shop-task8": {
+    "electro-shop-day9": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -75,10 +75,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "electro-shop-task8:build:production"
+              "buildTarget": "electro-shop-day9:build:production"
             },
             "development": {
-              "buildTarget": "electro-shop-task8:build:development"
+              "buildTarget": "electro-shop-day9:build:development"
             }
           },
           "defaultConfiguration": "development"

@@ -1,0 +1,81 @@
+<section class="edit-page">
+  <h1>Update Product</h1>
+
+  @if (loading) {
+    <p>Loading existing product information...</p>
+  } @else if (errorMessage && !product) {
+    <p class="error" role="alert">{{ errorMessage }}</p>
+    <button routerLink="/product-management">Back to Product Management</button>
+  } @else if (product) {
+    @if (successMessage) {
+      <p class="success" role="status">{{ successMessage }}</p>
+    }
+    @if (errorMessage) {
+      <p class="error" role="alert">{{ errorMessage }}</p>
+    }
+
+    <div class="edit-layout">
+      <form #productForm="ngForm" (ngSubmit)="updateProduct()">
+        <label>
+          Product Name
+          <input type="text" name="name" [(ngModel)]="product.name" required minlength="2">
+        </label>
+
+        <label>
+          Description
+          <textarea name="description" [(ngModel)]="product.description" required minlength="3"></textarea>
+        </label>
+
+        <label>
+          Price
+          <input type="number" name="price" [(ngModel)]="product.price" required min="0.01" step="0.01">
+        </label>
+
+        <label>
+          Brand
+          <input type="text" name="brand" [(ngModel)]="product.brand" required>
+        </label>
+
+        <label>
+          Category
+          <input type="text" name="category" [(ngModel)]="product.category" required>
+        </label>
+
+        <label>
+          Stock Quantity
+          <input type="number" name="stock" [(ngModel)]="product.stock" required min="0" step="1">
+        </label>
+
+        <label>
+          Discount Percentage
+          <input type="number" name="discountPercentage" [(ngModel)]="discountPercentage" required min="0" max="100" step="0.01">
+        </label>
+
+        <label>
+          Product Image URL
+          <input type="url" name="image" [(ngModel)]="product.image" required>
+        </label>
+
+        <div class="form-actions">
+          <button type="submit" [disabled]="productForm.invalid || saving">
+            @if (saving) { Updating... } @else { Update Product }
+          </button>
+          <button type="button" class="secondary" routerLink="/product-management">Back to Product Management</button>
+        </div>
+      </form>
+
+      <aside class="product-preview">
+        <h2>Product Information</h2>
+        <img [src]="product.image" [alt]="product.name">
+        <p><strong>ID:</strong> {{ product.id }}</p>
+        <p><strong>Name:</strong> {{ product.name }}</p>
+        <p><strong>Brand:</strong> {{ product.brand }}</p>
+        <p><strong>Category:</strong> {{ product.category | titlecase }}</p>
+        <p><strong>Price:</strong> {{ product.price | currency:'JOD':'code':'1.2-2' }}</p>
+        <p><strong>Stock:</strong> {{ product.stock }}</p>
+        <p><strong>Discount:</strong> {{ discountPercentage | number:'1.0-2' }}%</p>
+        <p>{{ product.description }}</p>
+      </aside>
+    </div>
+  }
+</section>

@@ -1,0 +1,63 @@
+<section class="management-page">
+  <h1>Product Management</h1>
+  <p>Manage the products available through the DummyJSON product API.</p>
+
+  @if (successMessage) {
+    <p class="success" role="status">{{ successMessage }}</p>
+  }
+  @if (errorMessage) {
+    <p class="error" role="alert">{{ errorMessage }}</p>
+  }
+
+  @if (loading) {
+    <p>Loading products...</p>
+  } @else if (products.length === 0) {
+    <p>No products are available to manage.</p>
+  } @else {
+    <p>Total products: {{ products.length }}</p>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Image</th>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Brand</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (product of products; track product.id) {
+            <tr>
+              <td><img class="product-image" [src]="product.image" [alt]="product.name"></td>
+              <td>{{ product.id }}</td>
+              <td>{{ product.name }}</td>
+              <td>{{ product.brand }}</td>
+              <td>{{ product.category | titlecase }}</td>
+              <td>{{ product.price | currency:'JOD':'code':'1.2-2' }}</td>
+              <td>{{ product.stock }}</td>
+              <td class="actions">
+                @if (productToDeleteId === product.id) {
+                  <p class="confirm-text">Delete {{ product.name }}?</p>
+                  <button type="button" (click)="deleteProduct(product)" [disabled]="deletingId === product.id">
+                    @if (deletingId === product.id) { Deleting... } @else { Confirm Delete }
+                  </button>
+                  <button type="button" class="secondary" (click)="cancelDelete()" [disabled]="deletingId === product.id">
+                    Cancel
+                  </button>
+                } @else {
+                  <button type="button" [routerLink]="['/product-management', product.id, 'edit']">Edit Product</button>
+                  <button type="button" class="danger" (click)="askToDelete(product)">Delete Product</button>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

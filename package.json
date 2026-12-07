@@ -1,5 +1,5 @@
 {
-  "name": "electro-shop-task8",
+  "name": "electro-shop-day9",
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
@@ -7,7 +7,7 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "serve:ssr:electro-shop-task8": "node dist/electro-shop-task8/server/server.mjs"
+    "serve:ssr:electro-shop-day9": "node dist/electro-shop-day9/server/server.mjs"
   },
   "private": true,
   "packageManager": "npm@11.20.0",

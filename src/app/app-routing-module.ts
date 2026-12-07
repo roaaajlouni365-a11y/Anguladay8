@@ -9,6 +9,8 @@ import { NotFound } from './not-found/not-found';
 import { Cart } from './cart/cart';
 import { Checkout } from './checkout/checkout';
 import { OrderConfirmationPage } from './order-confirmation/order-confirmation';
+import { ProductManagement } from './product-management/product-management';
+import { ProductEdit } from './product-edit/product-edit';
 
 const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
@@ -20,6 +22,8 @@ const routes: Routes = [
   { path: 'cart', component: Cart },
   { path: 'checkout', component: Checkout },
   { path: 'order-confirmation', component: OrderConfirmationPage },
+  { path: 'product-management', component: ProductManagement },
+  { path: 'product-management/:id/edit', component: ProductEdit },
   { path: '**', component: NotFound }
 ];
 

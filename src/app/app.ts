@@ -7,5 +7,5 @@ import { Component, signal } from '@angular/core';
   templateUrl: './app.html',
 })
 export class App {
-  protected readonly title = signal('electro-shop-task8');
+  protected readonly title = signal('electro-shop-day9');
 }

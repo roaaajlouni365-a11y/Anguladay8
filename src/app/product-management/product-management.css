@@ -1,0 +1,77 @@
+.management-page {
+  padding: 24px;
+}
+
+.management-page > p {
+  text-align: center;
+}
+
+.table-container {
+  overflow-x: auto;
+  margin-top: 20px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: white;
+}
+
+th,
+td {
+  border: 1px solid #ddd;
+  padding: 10px;
+  text-align: left;
+}
+
+th {
+  background-color: #14213d;
+  color: white;
+}
+
+tr:nth-child(even) {
+  background-color: #f5f7fa;
+}
+
+.product-image {
+  width: 70px;
+  height: 60px;
+  object-fit: contain;
+}
+
+.actions {
+  min-width: 180px;
+}
+
+button {
+  display: block;
+  margin: 4px 0;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 5px;
+  background-color: #14213d;
+  color: white;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.danger {
+  background-color: #a42020;
+}
+
+.secondary {
+  background-color: #626b78;
+}
+
+.confirm-text,
+.error {
+  color: #a42020;
+}
+
+.success {
+  color: #19723b;
+}

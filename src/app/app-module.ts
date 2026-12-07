@@ -15,6 +15,8 @@ import { Footer } from './footer/footer';
 import { Cart } from './cart/cart';
 import { Checkout } from './checkout/checkout';
 import { OrderConfirmationPage } from './order-confirmation/order-confirmation';
+import { ProductManagement } from './product-management/product-management';
+import { ProductEdit } from './product-edit/product-edit';
 
 @NgModule({
   declarations: [
@@ -30,6 +32,8 @@ import { OrderConfirmationPage } from './order-confirmation/order-confirmation';
     Cart,
     Checkout,
     OrderConfirmationPage,
+    ProductManagement,
+    ProductEdit,
   ],
   imports: [BrowserModule, AppRoutingModule, FormsModule],
   providers: [

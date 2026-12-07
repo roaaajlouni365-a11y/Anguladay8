@@ -19,3 +19,14 @@ export interface Product {
   warrantyInformation?: string;
   shippingInformation?: string;
 }
+
+export interface ProductUpdate {
+  name: string;
+  description: string;
+  price: number;
+  brand: string;
+  category: string;
+  stock: number;
+  discountPercentage: number;
+  image: string;
+}
